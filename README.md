@@ -75,7 +75,7 @@ A publicação aguarda o projeto Supabase exclusivo da LS, a ser indicado pelo r
 1. Crie/identifique o projeto exclusivo no Supabase, mantendo o plano gratuito.
 2. Configure `MIGRATION_DATABASE_URL` para uma conexão administrativa direta ou de sessão e execute `npm.cmd run migrate` a partir de um ambiente seguro. Não coloque a senha administrativa no navegador ou no código.
 3. Crie a role restrita `ls_api` seguindo `infra/supabase-api-role.sql`, fornecendo a senha por canal seguro. Não exponha `ls_finance` na Data API.
-4. No projeto Vercel, selecione este diretório como raiz. O `vercel.json` configura NestJS, build e arquivos estáticos.
+4. No projeto Vercel, selecione este diretório como raiz e o preset **NestJS**. Mantenha a opção **Output Directory** sem override. O `vercel.json` configura NestJS e o build; `public/` é gerado pelo build e servido como conteúdo estático. Não adicione uma regra `functions` para `src/main.ts`: ela causa o erro `[unused_function]` antes da compilação na CLI 68.6.0. O preset detecta a entrada NestJS automaticamente. O certificado SSL é carregado por um caminho estático no serviço do banco para ser incluído no pacote da API, mantendo a verificação TLS.
 5. Configure `DATABASE_URL` com a role `ls_api` no pooler de transações do Supabase (porta 6543), conexão SSL e pool limitado. Configure também `LS_SETUP_TOKEN` com um segredo novo, `CORS_ORIGIN` com a URL pública e `NODE_ENV=production`. `MIGRATION_DATABASE_URL` não é necessária no runtime.
 6. Publique, confira `/api/health`, faça a ativação do gestor e configure os backups antes de depender do sistema para os registros reais.
 
