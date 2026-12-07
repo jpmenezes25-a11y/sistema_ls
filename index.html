@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#132b45" />
+    <meta
+      name="description"
+      content="Financeiro da LS Embalagens: lançamentos, contas e análises em um só lugar."
+    />
+    <title>LS Embalagens | Financeiro</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=ls-1" />
+  </head>
+  <body>
+    <a class="skip" href="#app">Ir para o conteúdo</a>
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-intro">
+        <div class="brand">
+          <span class="brandmark">LS</span
+          ><span>LS Embalagens<small>GESTÃO FINANCEIRA</small></span>
+        </div>
+        <div>
+          <span class="eyebrow">MAIS CLAREZA. MELHORES DECISÕES.</span>
+          <h1>Seu financeiro,<br />bem organizado.</h1>
+          <p>
+            Do lançamento ao resultado.<br />Acompanhe o caixa e planeje os
+            próximos passos.
+          </p>
+        </div>
+        <span class="auth-footer"
+          >Uma visão completa para cuidar do seu negócio.</span
+        >
+      </div>
+      <div class="auth-content">
+        <div id="auth-form-container" class="auth-card" aria-live="polite">
+          <p>Conectando ao seu financeiro…</p>
+        </div>
+      </div>
+    </section>
+    <div id="workspace" hidden>
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview"
+          ><span class="brandmark">LS</span
+          ><span>LS Embalagens<small>GESTÃO FINANCEIRA</small></span></a
+        >
+        <div class="nav-label">FINANCEIRO</div>
+        <nav id="nav" aria-label="Navegação principal"></nav>
+        <div class="side-bottom">
+          <div class="manager-avatar">G</div>
+          <div>
+            <strong id="manager-name">Gestor</strong
+            ><small>Acesso da empresa</small>
+          </div>
+          <button
+            id="logout"
+            class="icon-button"
+            title="Sair"
+            aria-label="Sair da conta"
+          >
+            ⏻
+          </button>
+        </div>
+      </aside>
+      <div class="main-shell">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              id="mobile-menu"
+              class="icon-button"
+              aria-label="Abrir menu"
+              aria-expanded="false"
+            >
+              ☰</button
+            ><span class="breadcrumb"
+              >LS EMBALAGENS <span>/</span>
+              <strong id="crumb">Dashboard</strong></span
+            >
+          </div>
+          <div class="topbar-right">
+            <span class="connection"><i></i>Conectado</span
+            ><button id="export" class="button secondary">
+              Exportar Excel
+            </button>
+          </div>
+        </header>
+        <main id="app" tabindex="-1"></main>
+        <footer class="app-footer">
+          LS Embalagens <span>Gestão financeira</span><span id="updated"></span>
+        </footer>
+      </div>
+    </div>
+    <dialog id="modal">
+      <div class="modal-heading">
+        <h2 id="modal-title"></h2>
+        <button id="close-modal" class="icon-button" aria-label="Fechar">
+          ×
+        </button>
+      </div>
+      <div id="modal-content"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script src="finance-engine.js?v=ls-1" defer></script>
+    <script src="app.js?v=ls-1" defer></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bpo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: local-postgres-password
+    volumes:
+      - bpo_local_data:/var/lib/postgresql/data
+      - ./infra/postgres/migrations/migration.sql:/docker-entrypoint-initdb.d/01-migration.sql:ro
+      - ./infra/postgres/migrations/02_rls_policies.sql:/docker-entrypoint-initdb.d/02-rls-policies.sql.template:ro
+      - ./infra/postgres/local-init-rls.sh:/docker-entrypoint-initdb.d/02-run-rls.sh:ro
+      - ./infra/postgres/migrations/03_membership_constraints.sql:/docker-entrypoint-initdb.d/03-membership-constraints.sql:ro
+      - ./infra/postgres/04_auth_and_access.sql:/docker-entrypoint-initdb.d/04-auth-and-access.sql:ro
+      - ./infra/postgres/local-full-seed.sql:/docker-entrypoint-initdb.d/05-local-full-seed.sql:ro
+      - ./infra/postgres/05_dashboard.sql:/docker-entrypoint-initdb.d/06-dashboard.sql:ro
+      - ./supabase/migrations/20261204134413_ls_finance.sql:/docker-entrypoint-initdb.d/07-ls-finance.sql:ro
+      - ./supabase/migrations/20261207170758_daily_email_summaries.sql:/docker-entrypoint-initdb.d/08-daily-email-summaries.sql:ro
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bpo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:18091:80"
+    depends_on:
+      - api
+  api:
+    build:
+      context: .
+      dockerfile: api.Dockerfile
+    environment:
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgresql://bpo_app:local-bpo-password@db:5432/bpo}
+      PORT: 3000
+      CORS_ORIGIN: http://localhost:18091
+      LS_SETUP_TOKEN: ${LS_SETUP_TOKEN:?Execute npm run setup:local antes de iniciar}
+      NODE_ENV: development
+      LS_TEST_ACCESS: ${LS_TEST_ACCESS:-false}
+      DAILY_SUMMARY_ENABLED: ${DAILY_SUMMARY_ENABLED:-false}
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      BREVO_SENDER_EMAIL: ${BREVO_SENDER_EMAIL:-}
+      BREVO_SENDER_NAME: ${BREVO_SENDER_NAME:-LS Embalagens}
+      CRON_SECRET: ${CRON_SECRET:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  bpo_local_data:

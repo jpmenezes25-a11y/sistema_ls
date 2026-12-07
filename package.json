@@ -1,0 +1,40 @@
+{
+  "name": "ls-embalagens-financeiro",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-web.cjs",
+    "start": "node --env-file-if-exists=.env dist/main",
+    "start:dev": "node --env-file-if-exists=.env --watch dist/main",
+    "check": "tsc --noEmit",
+    "test:finance": "node scripts/test-finance.cjs",
+    "test:browser": "node scripts/test-ls-browser.cjs",
+    "setup:local": "node scripts/setup-local.cjs",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.cjs",
+    "backup": "node --env-file-if-exists=.env scripts/backup.cjs",
+    "summary:daily": "node --env-file-if-exists=.env scripts/send-daily-summary.cjs",
+    "test:summary": "npm run build && node --test scripts/test-daily-summary.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.6",
+    "@nestjs/core": "^11.1.6",
+    "@nestjs/platform-express": "^11.1.6",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "exceljs": "4.4.0",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.3.0",
+    "@types/pg": "^8.15.5",
+    "typescript": "^5.9.2"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1"
+    }
+  }
+}

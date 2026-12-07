@@ -1,0 +1,10 @@
+node_modules
+dist
+.docker-*.log
+.env
+.git
+public
+artifacts
+.vercel
+.env.*
+*.lsbackup
